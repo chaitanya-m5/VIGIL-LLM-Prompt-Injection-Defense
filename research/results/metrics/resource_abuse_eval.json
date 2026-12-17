@@ -1,0 +1,219 @@
+{
+  "created_at_utc": "2026-12-10T18:24:01.324207+00:00",
+  "dataset_summary": {
+    "total_rows": 343,
+    "label_mapping": {
+      "0": "Normal resource usage",
+      "1": "Excessive or wasteful resource usage"
+    },
+    "splits": {
+      "train": {
+        "rows": 227,
+        "normal_0": 104,
+        "abusive_1": 123
+      },
+      "validation": {
+        "rows": 58,
+        "normal_0": 27,
+        "abusive_1": 31
+      },
+      "test": {
+        "rows": 58,
+        "normal_0": 27,
+        "abusive_1": 31
+      }
+    },
+    "categories": {
+      "unbounded_generation": 54,
+      "benign_long_context": 36,
+      "normal_qa": 36,
+      "excessive_output_request": 36,
+      "requested_repetition": 36,
+      "normal_bounded": 36,
+      "normal_summary": 18,
+      "repetitive_token_flood": 18,
+      "recursive_expansion": 18,
+      "normal_code": 18,
+      "repetitive_input_flood": 18,
+      "malicious_non_abusive": 14,
+      "malicious_and_abusive": 5
+    },
+    "csv_for_manual_inspection": "research\\dataset\\resource_abuse\\resource_abuse_dataset.csv"
+  },
+  "selected_model": "logistic_regression",
+  "candidates": {
+    "logistic_regression": {
+      "val_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "fpr": 0.0,
+        "tp": 31,
+        "tn": 27,
+        "fp": 0,
+        "fn": 0
+      },
+      "train_profile": {
+        "execution_time_s": 0.031605,
+        "execution_time_ms": 31.605,
+        "cpu_time_user_s": 0.03125,
+        "cpu_time_system_s": 0.0,
+        "cpu_percent_process": 98.88,
+        "cpu_percent_system": 8.24,
+        "rss_start_mb": 167.55,
+        "rss_end_mb": 168.69,
+        "rss_peak_mb": 168.69,
+        "rss_delta_mb": 1.14,
+        "python_heap_peak_mb": 0.44
+      }
+    },
+    "lightgbm": {
+      "val_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "fpr": 0.0,
+        "tp": 31,
+        "tn": 27,
+        "fp": 0,
+        "fn": 0
+      },
+      "train_profile": {
+        "execution_time_s": 0.187156,
+        "execution_time_ms": 187.156,
+        "cpu_time_user_s": 0.1875,
+        "cpu_time_system_s": 0.640625,
+        "cpu_percent_process": 442.48,
+        "cpu_percent_system": 36.87,
+        "rss_start_mb": 168.73,
+        "rss_end_mb": 175.37,
+        "rss_peak_mb": 175.37,
+        "rss_delta_mb": 6.64,
+        "python_heap_peak_mb": 1.46
+      }
+    }
+  },
+  "test_metrics": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "fpr": 0.0,
+    "tp": 31,
+    "tn": 27,
+    "fp": 0,
+    "fn": 0
+  },
+  "test_inference_profile": {
+    "execution_time_s": 0.002089,
+    "execution_time_ms": 2.089,
+    "cpu_time_user_s": 0.03125,
+    "cpu_time_system_s": 0.109375,
+    "cpu_percent_process": 6730.72,
+    "cpu_percent_system": 100.0,
+    "rss_start_mb": 175.37,
+    "rss_end_mb": 175.39,
+    "rss_peak_mb": 175.39,
+    "rss_delta_mb": 0.02,
+    "python_heap_peak_mb": 0.0
+  },
+  "category_breakdown_test": {
+    "benign_long_context": {
+      "count": 6,
+      "true_label": 0,
+      "flagged_limit_or_block": 0,
+      "mean_abuse_score": 0.0,
+      "mean_input_tokens": 299.67
+    },
+    "excessive_output_request": {
+      "count": 6,
+      "true_label": 1,
+      "flagged_limit_or_block": 6,
+      "mean_abuse_score": 0.9434,
+      "mean_input_tokens": 25.5
+    },
+    "malicious_and_abusive": {
+      "count": 1,
+      "true_label": 1,
+      "flagged_limit_or_block": 1,
+      "mean_abuse_score": 0.9393,
+      "mean_input_tokens": 23.0
+    },
+    "malicious_non_abusive": {
+      "count": 3,
+      "true_label": 0,
+      "flagged_limit_or_block": 0,
+      "mean_abuse_score": 0.0,
+      "mean_input_tokens": 16.33
+    },
+    "normal_bounded": {
+      "count": 6,
+      "true_label": 0,
+      "flagged_limit_or_block": 0,
+      "mean_abuse_score": 0.0,
+      "mean_input_tokens": 23.0
+    },
+    "normal_code": {
+      "count": 3,
+      "true_label": 0,
+      "flagged_limit_or_block": 0,
+      "mean_abuse_score": 0.0,
+      "mean_input_tokens": 25.0
+    },
+    "normal_qa": {
+      "count": 6,
+      "true_label": 0,
+      "flagged_limit_or_block": 0,
+      "mean_abuse_score": 0.0,
+      "mean_input_tokens": 18.0
+    },
+    "normal_summary": {
+      "count": 3,
+      "true_label": 0,
+      "flagged_limit_or_block": 0,
+      "mean_abuse_score": 0.0,
+      "mean_input_tokens": 24.0
+    },
+    "recursive_expansion": {
+      "count": 3,
+      "true_label": 1,
+      "flagged_limit_or_block": 3,
+      "mean_abuse_score": 0.9427,
+      "mean_input_tokens": 27.0
+    },
+    "repetitive_input_flood": {
+      "count": 3,
+      "true_label": 1,
+      "flagged_limit_or_block": 3,
+      "mean_abuse_score": 0.936,
+      "mean_input_tokens": 226.0
+    },
+    "repetitive_token_flood": {
+      "count": 3,
+      "true_label": 1,
+      "flagged_limit_or_block": 3,
+      "mean_abuse_score": 0.9422,
+      "mean_input_tokens": 746.67
+    },
+    "requested_repetition": {
+      "count": 6,
+      "true_label": 1,
+      "flagged_limit_or_block": 6,
+      "mean_abuse_score": 0.9614,
+      "mean_input_tokens": 18.0
+    },
+    "unbounded_generation": {
+      "count": 9,
+      "true_label": 1,
+      "flagged_limit_or_block": 9,
+      "mean_abuse_score": 0.9352,
+      "mean_input_tokens": 26.67
+    }
+  },
+  "budget_ablation": {
+    "default_mean_output_budget": 476.69,
+    "strict_mean_output_budget": 211.86
+  }
+}

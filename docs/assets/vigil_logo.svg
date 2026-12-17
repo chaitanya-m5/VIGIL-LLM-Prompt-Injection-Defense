@@ -1,0 +1,33 @@
+
+<svg width="160" height="160" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="shieldGrad" x1="0" y1="0" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6556D9"/>
+      <stop offset="100%" stop-color="#8D80EB"/>
+    </linearGradient>
+    <linearGradient id="innerGrad" x1="0" y1="0" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8D80EB" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#6556D9" stop-opacity="0.1"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <!-- Shield outer -->
+  <path d="M30 3 L54 12 L54 32 C54 44 42 54 30 58 C18 54 6 44 6 32 L6 12 Z"
+        fill="url(#shieldGrad)" filter="url(#glow)"/>
+  <!-- Shield inner highlight -->
+  <path d="M30 8 L50 16 L50 32 C50 42 39 51 30 54.5 C21 51 10 42 10 32 L10 16 Z"
+        fill="url(#innerGrad)" stroke="rgba(255,255,255,0.3)" stroke-width="0.5"/>
+  <!-- V monogram -->
+  <text x="30" y="40" text-anchor="middle" font-family="'Inter','Helvetica',sans-serif" 
+        font-size="26" font-weight="800" fill="white" letter-spacing="-1" opacity="0.95">V</text>
+  <!-- Subtle scan lines -->
+  <line x1="10" y1="25" x2="50" y2="25" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+  <line x1="10" y1="30" x2="50" y2="30" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+  <line x1="10" y1="35" x2="50" y2="35" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+</svg>

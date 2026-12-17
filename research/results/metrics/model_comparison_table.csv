@@ -1,0 +1,7 @@
+model_name,display_name,accuracy,precision,recall,f1_score,auroc,fpr,tp,tn,fp,fn,train_time_s,train_cpu_percent_process,train_cpu_percent_system,train_rss_peak_mb,inference_time_ms,inference_time_std_ms,inference_ms_per_prompt,inference_cpu_percent_process,inference_cpu_percent_system,inference_rss_peak_mb,inference_rss_delta_mb,repeats
+logistic_regression,Logistic Regression,0.9533,0.9536,0.9674,0.9604,0.9943,0.0667,534,364,26,18,0.315069,94.23,7.85,521.45,1939.35,80.34,2.0588,92.02,7.67,218.27,3.83,3
+decision_tree,Decision Tree,0.9522,0.9455,0.9746,0.9599,0.9445,0.0795,538,359,31,14,0.719189,93.42,7.79,536.02,2046.83,25.95,2.1729,96.21,8.02,224.45,2.87,3
+random_forest,Random Forest,0.9575,0.9429,0.9873,0.9646,0.9949,0.0846,545,357,33,7,4.862915,225.56,18.8,555.52,2484.17,61.06,2.6371,107.35,8.94,239.94,3.3,3
+linear_svm,Linear SVM,0.9565,0.9538,0.9728,0.9632,0.9944,0.0667,537,364,26,15,0.698017,96.25,8.02,562.28,1914.52,54.52,2.0324,93.26,7.77,236.55,1.51,3
+lightgbm,LightGBM,0.9618,0.9558,0.9801,0.9678,0.9954,0.0641,541,365,25,11,6.316657,821.49,68.46,804.82,1908.79,99.13,2.0263,104.74,8.73,238.84,6.94,3
+distilbert,DistilBERT,0.9639,0.956,0.9837,0.9696,0.9952,0.0641,543,365,25,9,592.690201,951.36,79.28,3402.52,40233.08,878.13,42.7103,917.22,76.43,979.15,161.86,3

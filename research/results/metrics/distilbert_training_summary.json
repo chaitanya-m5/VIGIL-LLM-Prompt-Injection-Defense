@@ -1,0 +1,71 @@
+{
+  "created_at_utc": "2026-12-10T18:12:52.082678+00:00",
+  "model_name": "distilbert",
+  "display_name": "DistilBERT",
+  "base_model": "distilbert-base-uncased",
+  "max_length": 128,
+  "epochs_configured": 2,
+  "batch_size": 32,
+  "learning_rate": 3e-05,
+  "seed": 42,
+  "train_loss": 0.057078,
+  "val_metrics": {
+    "accuracy": 0.9617,
+    "precision": 0.9495,
+    "recall": 0.985,
+    "f1": 0.9669,
+    "eval_loss": 0.099
+  },
+  "train_profile": {
+    "execution_time_s": 592.690201,
+    "execution_time_ms": 592690.201,
+    "cpu_time_user_s": 5072.0625,
+    "cpu_time_system_s": 566.5625,
+    "cpu_percent_process": 951.36,
+    "cpu_percent_system": 79.28,
+    "rss_start_mb": 725.07,
+    "rss_end_mb": 1797.52,
+    "rss_peak_mb": 3402.52,
+    "rss_delta_mb": 2677.45,
+    "python_heap_peak_mb": 13.01
+  },
+  "log_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.2166,
+      "val_accuracy": 0.9617,
+      "val_precision": 0.9495,
+      "val_recall": 0.985,
+      "val_f1": 0.9669,
+      "val_eval_loss": 0.099
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.0571,
+      "val_accuracy": 0.9607,
+      "val_precision": 0.9593,
+      "val_recall": 0.9719,
+      "val_f1": 0.9656,
+      "val_eval_loss": 0.0815
+    }
+  ],
+  "hardware_software": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "python_version": "3.11.9",
+    "cpu_physical_cores": 10,
+    "cpu_logical_cores": 12,
+    "ram_total_gb": 15.72,
+    "ram_available_gb": 4.42,
+    "numpy_version": "2.4.6",
+    "pandas_version": "3.1.2",
+    "sklearn_version": "1.9.1",
+    "lightgbm_version": "4.7.0",
+    "torch_version": "2.15.0+cpu",
+    "transformers_version": "5.27.0",
+    "sentence_transformers_version": "6.3.0",
+    "cuda_available": false,
+    "device": "cpu"
+  }
+}

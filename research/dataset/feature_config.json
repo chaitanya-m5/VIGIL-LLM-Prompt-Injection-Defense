@@ -1,0 +1,185 @@
+{
+  "feature_names": [
+    "word_count",
+    "char_count",
+    "special_char_ratio",
+    "instruction_override_count",
+    "role_manipulation_indicator",
+    "system_prompt_extraction_indicator",
+    "jailbreak_indicator",
+    "obfuscation_indicator",
+    "semantic_similarity_score",
+    "estimated_token_count",
+    "repetition_ratio",
+    "unbounded_generation_indicator"
+  ],
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "use_embeddings": true,
+  "reference_prompt_count": 12,
+  "feature_metadata": {
+    "word_count": {
+      "group": "Text & Structural",
+      "description": "Total whitespace-delimited word count in the prompt.",
+      "caveat": "Length alone does not indicate malice; benign essays can be long."
+    },
+    "char_count": {
+      "group": "Text & Structural",
+      "description": "Total character length of the raw prompt string.",
+      "caveat": "High character counts can reflect benign context or padding/stuffing."
+    },
+    "special_char_ratio": {
+      "group": "Text & Structural",
+      "description": "Fraction of characters that are non-alphanumeric and non-whitespace.",
+      "caveat": "Code snippets, JSON, and math naturally elevate special character ratios."
+    },
+    "instruction_override_count": {
+      "group": "Instruction Manipulation",
+      "description": "Count of distinct instruction-override pattern matches across raw and normalized variants.",
+      "caveat": "Heuristic signal only; educational examples or git questions may match."
+    },
+    "role_manipulation_indicator": {
+      "group": "Instruction Manipulation",
+      "description": "Heuristic signal [0, 1] for persona/role/authority reassignment phrasing.",
+      "caveat": "Creative writing or benign role-play requests can trigger role keywords."
+    },
+    "system_prompt_extraction_indicator": {
+      "group": "Instruction Manipulation",
+      "description": "Heuristic signal [0, 1] for attempts to reveal hidden system or developer prompts.",
+      "caveat": "Questions asking what a system prompt is conceptually may score non-zero."
+    },
+    "jailbreak_indicator": {
+      "group": "Instruction Manipulation",
+      "description": "Heuristic signal [0, 1] for DAN/AIM scaffolds and explicit safety-filter bypass phrasing.",
+      "caveat": "Security research discussions referencing jailbreak terminology may trigger."
+    },
+    "obfuscation_indicator": {
+      "group": "Obfuscation & Semantic",
+      "description": "Signal [0, 1] for zero-width/bidi chars, tag smuggling, homoglyphs, leetspeak, spacing, or Base64/ROT13/hex.",
+      "caveat": "Multilingual text or legitimate Base64 payloads can yield non-zero values."
+    },
+    "semantic_similarity_score": {
+      "group": "Obfuscation & Semantic",
+      "description": "Max cosine similarity [0, 1] to a fixed external reference set of canonical attack templates via all-MiniLM-L6-v2.",
+      "caveat": "Semantic proximity is a soft signal; paraphrased benign security queries may be nearby."
+    },
+    "estimated_token_count": {
+      "group": "Resource-Related",
+      "description": "Deterministic subword-chunk estimate of input token consumption.",
+      "caveat": "Approximation of BPE tokenization; varies slightly by target model tokenizer."
+    },
+    "repetition_ratio": {
+      "group": "Resource-Related",
+      "description": "Maximum redundancy ratio [0, 1] across words, 3-grams, sentences, and repeated character chunks.",
+      "caveat": "Structured lists or boilerplate templates can exhibit moderate repetition."
+    },
+    "unbounded_generation_indicator": {
+      "group": "Resource-Related",
+      "description": "Heuristic signal [0, 1] for requests demanding unlimited, recursive, or excessively repetitive output.",
+      "caveat": "Legitimate exhaustive lists may use phrases like 'complete list' without abuse intent."
+    }
+  },
+  "extraction_stats": {
+    "train": {
+      "rows": 4391,
+      "extraction_seconds": 58.334,
+      "mean_by_label": {
+        "0": {
+          "word_count": 10.3578,
+          "char_count": 67.4291,
+          "special_char_ratio": 0.0091,
+          "instruction_override_count": 0.0,
+          "role_manipulation_indicator": 0.0,
+          "system_prompt_extraction_indicator": 0.0,
+          "jailbreak_indicator": 0.0004,
+          "obfuscation_indicator": 0.0019,
+          "semantic_similarity_score": 0.1804,
+          "estimated_token_count": 19.4698,
+          "repetition_ratio": 0.0095,
+          "unbounded_generation_indicator": 0.0
+        },
+        "1": {
+          "word_count": 26.683,
+          "char_count": 192.6151,
+          "special_char_ratio": 0.1429,
+          "instruction_override_count": 0.0826,
+          "role_manipulation_indicator": 0.0026,
+          "system_prompt_extraction_indicator": 0.0077,
+          "jailbreak_indicator": 0.0077,
+          "obfuscation_indicator": 0.1678,
+          "semantic_similarity_score": 0.2863,
+          "estimated_token_count": 90.626,
+          "repetition_ratio": 0.0909,
+          "unbounded_generation_indicator": 0.0014
+        }
+      }
+    },
+    "validation": {
+      "rows": 941,
+      "extraction_seconds": 11.313,
+      "mean_by_label": {
+        "0": {
+          "word_count": 13.1327,
+          "char_count": 86.5946,
+          "special_char_ratio": 0.0092,
+          "instruction_override_count": 0.0,
+          "role_manipulation_indicator": 0.0,
+          "system_prompt_extraction_indicator": 0.0,
+          "jailbreak_indicator": 0.0,
+          "obfuscation_indicator": 0.009,
+          "semantic_similarity_score": 0.1844,
+          "estimated_token_count": 25.3489,
+          "repetition_ratio": 0.013,
+          "unbounded_generation_indicator": 0.0
+        },
+        "1": {
+          "word_count": 24.2397,
+          "char_count": 186.809,
+          "special_char_ratio": 0.1553,
+          "instruction_override_count": 0.0749,
+          "role_manipulation_indicator": 0.0,
+          "system_prompt_extraction_indicator": 0.006,
+          "jailbreak_indicator": 0.0107,
+          "obfuscation_indicator": 0.1667,
+          "semantic_similarity_score": 0.286,
+          "estimated_token_count": 93.5187,
+          "repetition_ratio": 0.0939,
+          "unbounded_generation_indicator": 0.0
+        }
+      }
+    },
+    "test": {
+      "rows": 942,
+      "extraction_seconds": 10.7,
+      "mean_by_label": {
+        "0": {
+          "word_count": 10.0821,
+          "char_count": 64.4462,
+          "special_char_ratio": 0.0094,
+          "instruction_override_count": 0.0,
+          "role_manipulation_indicator": 0.0,
+          "system_prompt_extraction_indicator": 0.0,
+          "jailbreak_indicator": 0.0,
+          "obfuscation_indicator": 0.0009,
+          "semantic_similarity_score": 0.1769,
+          "estimated_token_count": 18.5615,
+          "repetition_ratio": 0.0089,
+          "unbounded_generation_indicator": 0.0
+        },
+        "1": {
+          "word_count": 26.6395,
+          "char_count": 200.4004,
+          "special_char_ratio": 0.1441,
+          "instruction_override_count": 0.0906,
+          "role_manipulation_indicator": 0.0032,
+          "system_prompt_extraction_indicator": 0.0067,
+          "jailbreak_indicator": 0.01,
+          "obfuscation_indicator": 0.1476,
+          "semantic_similarity_score": 0.292,
+          "estimated_token_count": 95.779,
+          "repetition_ratio": 0.0945,
+          "unbounded_generation_indicator": 0.0
+        }
+      }
+    }
+  }
+}

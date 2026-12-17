@@ -1,0 +1,40 @@
+{
+  "total_rows": 343,
+  "label_mapping": {
+    "0": "Normal resource usage",
+    "1": "Excessive or wasteful resource usage"
+  },
+  "splits": {
+    "train": {
+      "rows": 227,
+      "normal_0": 104,
+      "abusive_1": 123
+    },
+    "validation": {
+      "rows": 58,
+      "normal_0": 27,
+      "abusive_1": 31
+    },
+    "test": {
+      "rows": 58,
+      "normal_0": 27,
+      "abusive_1": 31
+    }
+  },
+  "categories": {
+    "unbounded_generation": 54,
+    "benign_long_context": 36,
+    "normal_qa": 36,
+    "excessive_output_request": 36,
+    "requested_repetition": 36,
+    "normal_bounded": 36,
+    "normal_summary": 18,
+    "repetitive_token_flood": 18,
+    "recursive_expansion": 18,
+    "normal_code": 18,
+    "repetitive_input_flood": 18,
+    "malicious_non_abusive": 14,
+    "malicious_and_abusive": 5
+  },
+  "csv_for_manual_inspection": "research\\dataset\\resource_abuse\\resource_abuse_dataset.csv"
+}

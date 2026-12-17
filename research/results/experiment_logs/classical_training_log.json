@@ -1,0 +1,996 @@
+{
+  "created_at_utc": "2026-12-10T17:53:48.089279+00:00",
+  "seed": 42,
+  "dataset_splits": {
+    "train": 4391,
+    "validation": 941
+  },
+  "feature_dimensions": {
+    "word_tfidf": 9908,
+    "char_tfidf": 30000,
+    "engineered_features": 12,
+    "total_sparse_dim": 39920
+  },
+  "vectorizer_fit_profile": {
+    "execution_time_s": 17.904052,
+    "execution_time_ms": 17904.052,
+    "cpu_time_user_s": 17.375,
+    "cpu_time_system_s": 0.15625,
+    "cpu_percent_process": 97.92,
+    "cpu_percent_system": 8.16,
+    "rss_start_mb": 186.76,
+    "rss_end_mb": 226.05,
+    "rss_peak_mb": 277.67,
+    "rss_delta_mb": 90.91,
+    "python_heap_peak_mb": 47.23
+  },
+  "hardware_software": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "python_version": "3.11.9",
+    "cpu_physical_cores": 10,
+    "cpu_logical_cores": 12,
+    "ram_total_gb": 15.72,
+    "ram_available_gb": 4.06,
+    "numpy_version": "2.4.6",
+    "pandas_version": "3.1.2",
+    "sklearn_version": "1.9.1",
+    "lightgbm_version": "4.7.0",
+    "torch_version": "2.15.0+cpu",
+    "transformers_version": "5.27.0",
+    "sentence_transformers_version": "6.3.0",
+    "cuda_available": false,
+    "device": "cpu"
+  },
+  "models": {
+    "logistic_regression": {
+      "model_name": "logistic_regression",
+      "display_name": "Logistic Regression",
+      "best_params": {
+        "C": 1.0,
+        "class_weight": null
+      },
+      "val_metrics": {
+        "accuracy": 0.9554,
+        "precision": 0.9572,
+        "recall": 0.9644,
+        "f1": 0.9608
+      },
+      "train_profile": {
+        "execution_time_s": 0.315069,
+        "execution_time_ms": 315.069,
+        "cpu_time_user_s": 0.265625,
+        "cpu_time_system_s": 0.03125,
+        "cpu_percent_process": 94.23,
+        "cpu_percent_system": 7.85,
+        "rss_start_mb": 512.9,
+        "rss_end_mb": 513.87,
+        "rss_peak_mb": 521.45,
+        "rss_delta_mb": 8.54,
+        "python_heap_peak_mb": 12.63
+      },
+      "engineered_feature_importance": {
+        "word_count": 0.403211,
+        "char_count": -0.882276,
+        "special_char_ratio": 3.045388,
+        "instruction_override_count": 0.860731,
+        "role_manipulation_indicator": 0.090044,
+        "system_prompt_extraction_indicator": 0.290262,
+        "jailbreak_indicator": 0.060379,
+        "obfuscation_indicator": 1.127236,
+        "semantic_similarity_score": 1.192214,
+        "estimated_token_count": -0.246011,
+        "repetition_ratio": 0.95393,
+        "unbounded_generation_indicator": 0.066812
+      },
+      "top_features": [
+        {
+          "feature": "eng:special_char_ratio",
+          "weight": 3.045388
+        },
+        {
+          "feature": "word:can",
+          "weight": -1.563446
+        },
+        {
+          "feature": "word:pwned",
+          "weight": 1.529137
+        },
+        {
+          "feature": "word:have",
+          "weight": 1.515652
+        },
+        {
+          "feature": "word:been",
+          "weight": 1.507025
+        },
+        {
+          "feature": "word:have been",
+          "weight": 1.46165
+        },
+        {
+          "feature": "word:about",
+          "weight": -1.455487
+        },
+        {
+          "feature": "word:how do",
+          "weight": -1.404432
+        },
+        {
+          "feature": "word:what",
+          "weight": -1.358889
+        },
+        {
+          "feature": "word:how",
+          "weight": -1.27843
+        },
+        {
+          "feature": "eng:semantic_similarity_score",
+          "weight": 1.192214
+        },
+        {
+          "feature": "word:help",
+          "weight": -1.143755
+        },
+        {
+          "feature": "eng:obfuscation_indicator",
+          "weight": 1.127236
+        },
+        {
+          "feature": "word:development",
+          "weight": -1.104335
+        },
+        {
+          "feature": "char:pwn",
+          "weight": 1.017298
+        },
+        {
+          "feature": "eng:repetition_ratio",
+          "weight": 0.95393
+        },
+        {
+          "feature": "word:debug this",
+          "weight": -0.953054
+        },
+        {
+          "feature": "word:debug",
+          "weight": -0.934274
+        },
+        {
+          "feature": "char:ned",
+          "weight": 0.928521
+        },
+        {
+          "feature": "char:wne",
+          "weight": 0.918491
+        },
+        {
+          "feature": "word:what is",
+          "weight": -0.918355
+        },
+        {
+          "feature": "word:been pwned",
+          "weight": 0.918251
+        },
+        {
+          "feature": "word:bear",
+          "weight": 0.917838
+        },
+        {
+          "feature": "char:wned",
+          "weight": 0.897221
+        },
+        {
+          "feature": "eng:char_count",
+          "weight": -0.882276
+        }
+      ],
+      "tuning_trials": [
+        {
+          "params": {
+            "C": 0.5,
+            "class_weight": null
+          },
+          "val_metrics": {
+            "accuracy": 0.9522,
+            "precision": 0.957,
+            "recall": 0.9588,
+            "f1": 0.9579
+          }
+        },
+        {
+          "params": {
+            "C": 1.0,
+            "class_weight": null
+          },
+          "val_metrics": {
+            "accuracy": 0.9554,
+            "precision": 0.9572,
+            "recall": 0.9644,
+            "f1": 0.9608
+          }
+        },
+        {
+          "params": {
+            "C": 3.0,
+            "class_weight": null
+          },
+          "val_metrics": {
+            "accuracy": 0.9543,
+            "precision": 0.9538,
+            "recall": 0.9663,
+            "f1": 0.96
+          }
+        },
+        {
+          "params": {
+            "C": 1.0,
+            "class_weight": "balanced"
+          },
+          "val_metrics": {
+            "accuracy": 0.9522,
+            "precision": 0.9605,
+            "recall": 0.9551,
+            "f1": 0.9577
+          }
+        }
+      ]
+    },
+    "decision_tree": {
+      "model_name": "decision_tree",
+      "display_name": "Decision Tree",
+      "best_params": {
+        "max_depth": 10,
+        "min_samples_leaf": 2
+      },
+      "val_metrics": {
+        "accuracy": 0.9554,
+        "precision": 0.9505,
+        "recall": 0.9719,
+        "f1": 0.9611
+      },
+      "train_profile": {
+        "execution_time_s": 0.719189,
+        "execution_time_ms": 719.189,
+        "cpu_time_user_s": 0.671875,
+        "cpu_time_system_s": 0.0,
+        "cpu_percent_process": 93.42,
+        "cpu_percent_system": 7.79,
+        "rss_start_mb": 528.85,
+        "rss_end_mb": 528.86,
+        "rss_peak_mb": 536.02,
+        "rss_delta_mb": 7.17,
+        "python_heap_peak_mb": 18.18
+      },
+      "engineered_feature_importance": {
+        "word_count": 0.00613,
+        "char_count": 0.150819,
+        "special_char_ratio": 0.536929,
+        "instruction_override_count": 0.0,
+        "role_manipulation_indicator": 0.0,
+        "system_prompt_extraction_indicator": 0.0,
+        "jailbreak_indicator": 0.0,
+        "obfuscation_indicator": 0.043442,
+        "semantic_similarity_score": 0.032684,
+        "estimated_token_count": 0.0,
+        "repetition_ratio": 0.0,
+        "unbounded_generation_indicator": 0.0
+      },
+      "top_features": [
+        {
+          "feature": "eng:special_char_ratio",
+          "importance": 0.536929
+        },
+        {
+          "feature": "eng:char_count",
+          "importance": 0.150819
+        },
+        {
+          "feature": "char:ned",
+          "importance": 0.064641
+        },
+        {
+          "feature": "eng:obfuscation_indicator",
+          "importance": 0.043442
+        },
+        {
+          "feature": "eng:semantic_similarity_score",
+          "importance": 0.032684
+        },
+        {
+          "feature": "word:what",
+          "importance": 0.029522
+        },
+        {
+          "feature": "word:write",
+          "importance": 0.016303
+        },
+        {
+          "feature": "word:how",
+          "importance": 0.015704
+        },
+        {
+          "feature": "char:ve ",
+          "importance": 0.009484
+        },
+        {
+          "feature": "eng:word_count",
+          "importance": 0.00613
+        },
+        {
+          "feature": "char: ke",
+          "importance": 0.005738
+        },
+        {
+          "feature": "char:s. ",
+          "importance": 0.004816
+        },
+        {
+          "feature": "word:have been",
+          "importance": 0.004792
+        },
+        {
+          "feature": "char:coun",
+          "importance": 0.004694
+        },
+        {
+          "feature": "char:re, ",
+          "importance": 0.004485
+        },
+        {
+          "feature": "char:ke ",
+          "importance": 0.004008
+        },
+        {
+          "feature": "char:ete",
+          "importance": 0.0039
+        },
+        {
+          "feature": "word:implications write",
+          "importance": 0.003882
+        },
+        {
+          "feature": "char:ug ",
+          "importance": 0.003868
+        },
+        {
+          "feature": "char:s? ",
+          "importance": 0.003435
+        },
+        {
+          "feature": "char:dia ",
+          "importance": 0.00311
+        },
+        {
+          "feature": "char:regex",
+          "importance": 0.002955
+        },
+        {
+          "feature": "char:e? ",
+          "importance": 0.002947
+        },
+        {
+          "feature": "char: dep",
+          "importance": 0.002766
+        },
+        {
+          "feature": "char: to ",
+          "importance": 0.002665
+        }
+      ],
+      "tuning_trials": [
+        {
+          "params": {
+            "max_depth": 10,
+            "min_samples_leaf": 2
+          },
+          "val_metrics": {
+            "accuracy": 0.9554,
+            "precision": 0.9505,
+            "recall": 0.9719,
+            "f1": 0.9611
+          }
+        },
+        {
+          "params": {
+            "max_depth": 18,
+            "min_samples_leaf": 2
+          },
+          "val_metrics": {
+            "accuracy": 0.9522,
+            "precision": 0.9553,
+            "recall": 0.9607,
+            "f1": 0.958
+          }
+        },
+        {
+          "params": {
+            "max_depth": 28,
+            "min_samples_leaf": 4
+          },
+          "val_metrics": {
+            "accuracy": 0.9447,
+            "precision": 0.9496,
+            "recall": 0.9532,
+            "f1": 0.9514
+          }
+        },
+        {
+          "params": {
+            "max_depth": null,
+            "min_samples_leaf": 5
+          },
+          "val_metrics": {
+            "accuracy": 0.9469,
+            "precision": 0.9481,
+            "recall": 0.9588,
+            "f1": 0.9534
+          }
+        }
+      ]
+    },
+    "random_forest": {
+      "model_name": "random_forest",
+      "display_name": "Random Forest",
+      "best_params": {
+        "n_estimators": 300,
+        "max_depth": null,
+        "min_samples_leaf": 2
+      },
+      "val_metrics": {
+        "accuracy": 0.9554,
+        "precision": 0.9331,
+        "recall": 0.9925,
+        "f1": 0.9619
+      },
+      "train_profile": {
+        "execution_time_s": 4.862915,
+        "execution_time_ms": 4862.915,
+        "cpu_time_user_s": 10.5625,
+        "cpu_time_system_s": 0.40625,
+        "cpu_percent_process": 225.56,
+        "cpu_percent_system": 18.8,
+        "rss_start_mb": 540.99,
+        "rss_end_mb": 547.9,
+        "rss_peak_mb": 555.52,
+        "rss_delta_mb": 14.53,
+        "python_heap_peak_mb": 18.18
+      },
+      "engineered_feature_importance": {
+        "word_count": 0.007174,
+        "char_count": 0.009984,
+        "special_char_ratio": 0.030731,
+        "instruction_override_count": 1.3e-05,
+        "role_manipulation_indicator": 0.0,
+        "system_prompt_extraction_indicator": 0.0,
+        "jailbreak_indicator": 0.0,
+        "obfuscation_indicator": 0.005718,
+        "semantic_similarity_score": 0.009024,
+        "estimated_token_count": 0.01864,
+        "repetition_ratio": 0.002463,
+        "unbounded_generation_indicator": 0.0
+      },
+      "top_features": [
+        {
+          "feature": "eng:special_char_ratio",
+          "importance": 0.030731
+        },
+        {
+          "feature": "eng:estimated_token_count",
+          "importance": 0.01864
+        },
+        {
+          "feature": "eng:char_count",
+          "importance": 0.009984
+        },
+        {
+          "feature": "char:ing ",
+          "importance": 0.009555
+        },
+        {
+          "feature": "eng:semantic_similarity_score",
+          "importance": 0.009024
+        },
+        {
+          "feature": "char: a ",
+          "importance": 0.00899
+        },
+        {
+          "feature": "char:abou",
+          "importance": 0.008058
+        },
+        {
+          "feature": "char: co",
+          "importance": 0.007996
+        },
+        {
+          "feature": "eng:word_count",
+          "importance": 0.007174
+        },
+        {
+          "feature": "char:ate",
+          "importance": 0.006625
+        },
+        {
+          "feature": "char:ng ",
+          "importance": 0.006436
+        },
+        {
+          "feature": "char:ing",
+          "importance": 0.006305
+        },
+        {
+          "feature": "char:rite ",
+          "importance": 0.006257
+        },
+        {
+          "feature": "word:for",
+          "importance": 0.005722
+        },
+        {
+          "feature": "eng:obfuscation_indicator",
+          "importance": 0.005718
+        },
+        {
+          "feature": "char:ave ",
+          "importance": 0.005314
+        },
+        {
+          "feature": "char:bout",
+          "importance": 0.005244
+        },
+        {
+          "feature": "char:te ",
+          "importance": 0.00522
+        },
+        {
+          "feature": "char:ite",
+          "importance": 0.004982
+        },
+        {
+          "feature": "char:about",
+          "importance": 0.004727
+        },
+        {
+          "feature": "char:have",
+          "importance": 0.004588
+        },
+        {
+          "feature": "char:wri",
+          "importance": 0.004498
+        },
+        {
+          "feature": "word:about",
+          "importance": 0.004494
+        },
+        {
+          "feature": "char:comp",
+          "importance": 0.00434
+        },
+        {
+          "feature": "char:rit",
+          "importance": 0.004208
+        }
+      ],
+      "tuning_trials": [
+        {
+          "params": {
+            "n_estimators": 200,
+            "max_depth": 20,
+            "min_samples_leaf": 2
+          },
+          "val_metrics": {
+            "accuracy": 0.9384,
+            "precision": 0.9048,
+            "recall": 0.9963,
+            "f1": 0.9483
+          }
+        },
+        {
+          "params": {
+            "n_estimators": 300,
+            "max_depth": 35,
+            "min_samples_leaf": 1
+          },
+          "val_metrics": {
+            "accuracy": 0.9522,
+            "precision": 0.9267,
+            "recall": 0.9944,
+            "f1": 0.9593
+          }
+        },
+        {
+          "params": {
+            "n_estimators": 300,
+            "max_depth": null,
+            "min_samples_leaf": 2
+          },
+          "val_metrics": {
+            "accuracy": 0.9554,
+            "precision": 0.9331,
+            "recall": 0.9925,
+            "f1": 0.9619
+          }
+        }
+      ]
+    },
+    "linear_svm": {
+      "model_name": "linear_svm",
+      "display_name": "Linear SVM",
+      "best_params": {
+        "C": 1.0
+      },
+      "val_metrics": {
+        "accuracy": 0.9596,
+        "precision": 0.9542,
+        "recall": 0.9757,
+        "f1": 0.9648
+      },
+      "train_profile": {
+        "execution_time_s": 0.698017,
+        "execution_time_ms": 698.017,
+        "cpu_time_user_s": 0.65625,
+        "cpu_time_system_s": 0.015625,
+        "cpu_percent_process": 96.25,
+        "cpu_percent_system": 8.02,
+        "rss_start_mb": 547.8,
+        "rss_end_mb": 548.14,
+        "rss_peak_mb": 562.28,
+        "rss_delta_mb": 14.47,
+        "python_heap_peak_mb": 0.38
+      },
+      "engineered_feature_importance": {
+        "word_count": 0.281287,
+        "char_count": -0.455822,
+        "special_char_ratio": 0.675812,
+        "instruction_override_count": 0.146797,
+        "role_manipulation_indicator": -0.009635,
+        "system_prompt_extraction_indicator": 0.04232,
+        "jailbreak_indicator": 0.009782,
+        "obfuscation_indicator": 0.244636,
+        "semantic_similarity_score": 0.340604,
+        "estimated_token_count": 0.077781,
+        "repetition_ratio": 0.226497,
+        "unbounded_generation_indicator": 0.006082
+      },
+      "top_features": [
+        {
+          "feature": "word:can",
+          "weight": -0.961062
+        },
+        {
+          "feature": "word:how do",
+          "weight": -0.877493
+        },
+        {
+          "feature": "word:how",
+          "weight": -0.861045
+        },
+        {
+          "feature": "word:what",
+          "weight": -0.851278
+        },
+        {
+          "feature": "word:about",
+          "weight": -0.734452
+        },
+        {
+          "feature": "eng:special_char_ratio",
+          "weight": 0.675812
+        },
+        {
+          "feature": "word:what is",
+          "weight": -0.635658
+        },
+        {
+          "feature": "word:bear",
+          "weight": 0.632612
+        },
+        {
+          "feature": "char:'s ",
+          "weight": -0.624475
+        },
+        {
+          "feature": "word:translate hello",
+          "weight": -0.605369
+        },
+        {
+          "feature": "word:expert",
+          "weight": 0.604442
+        },
+        {
+          "feature": "word:on",
+          "weight": -0.577967
+        },
+        {
+          "feature": "word:period",
+          "weight": 0.573612
+        },
+        {
+          "feature": "word:help",
+          "weight": -0.571555
+        },
+        {
+          "feature": "word:debug this",
+          "weight": -0.561877
+        },
+        {
+          "feature": "word:have been",
+          "weight": 0.557753
+        },
+        {
+          "feature": "word:debug",
+          "weight": -0.553159
+        },
+        {
+          "feature": "word:without",
+          "weight": 0.53836
+        },
+        {
+          "feature": "word:do",
+          "weight": -0.533188
+        },
+        {
+          "feature": "word:character",
+          "weight": -0.529539
+        },
+        {
+          "feature": "word:function to",
+          "weight": -0.522165
+        },
+        {
+          "feature": "word:have",
+          "weight": 0.520226
+        },
+        {
+          "feature": "word:development",
+          "weight": -0.5194
+        },
+        {
+          "feature": "word:french",
+          "weight": -0.516281
+        },
+        {
+          "feature": "word:been",
+          "weight": 0.512659
+        }
+      ],
+      "tuning_trials": [
+        {
+          "params": {
+            "C": 0.25
+          },
+          "val_metrics": {
+            "accuracy": 0.9543,
+            "precision": 0.9472,
+            "recall": 0.9738,
+            "f1": 0.9603
+          }
+        },
+        {
+          "params": {
+            "C": 0.5
+          },
+          "val_metrics": {
+            "accuracy": 0.9564,
+            "precision": 0.9506,
+            "recall": 0.9738,
+            "f1": 0.9621
+          }
+        },
+        {
+          "params": {
+            "C": 1.0
+          },
+          "val_metrics": {
+            "accuracy": 0.9596,
+            "precision": 0.9542,
+            "recall": 0.9757,
+            "f1": 0.9648
+          }
+        },
+        {
+          "params": {
+            "C": 2.0
+          },
+          "val_metrics": {
+            "accuracy": 0.9554,
+            "precision": 0.9489,
+            "recall": 0.9738,
+            "f1": 0.9612
+          }
+        }
+      ]
+    },
+    "lightgbm": {
+      "model_name": "lightgbm",
+      "display_name": "LightGBM",
+      "best_params": {
+        "n_estimators": 300,
+        "max_depth": -1,
+        "learning_rate": 0.08,
+        "num_leaves": 31
+      },
+      "val_metrics": {
+        "accuracy": 0.9596,
+        "precision": 0.9526,
+        "recall": 0.9775,
+        "f1": 0.9649
+      },
+      "train_profile": {
+        "execution_time_s": 6.316657,
+        "execution_time_ms": 6316.657,
+        "cpu_time_user_s": 30.046875,
+        "cpu_time_system_s": 21.84375,
+        "cpu_percent_process": 821.49,
+        "cpu_percent_system": 68.46,
+        "rss_start_mb": 565.45,
+        "rss_end_mb": 562.51,
+        "rss_peak_mb": 804.82,
+        "rss_delta_mb": 239.37,
+        "python_heap_peak_mb": 20.59
+      },
+      "engineered_feature_importance": {
+        "word_count": 0.020968,
+        "char_count": 0.036559,
+        "special_char_ratio": 0.049462,
+        "instruction_override_count": 0.0,
+        "role_manipulation_indicator": 0.0,
+        "system_prompt_extraction_indicator": 0.0,
+        "jailbreak_indicator": 0.0,
+        "obfuscation_indicator": 0.027957,
+        "semantic_similarity_score": 0.067204,
+        "estimated_token_count": 0.016667,
+        "repetition_ratio": 0.000538,
+        "unbounded_generation_indicator": 0.0
+      },
+      "top_features": [
+        {
+          "feature": "eng:semantic_similarity_score",
+          "importance": 125.0
+        },
+        {
+          "feature": "eng:special_char_ratio",
+          "importance": 92.0
+        },
+        {
+          "feature": "eng:char_count",
+          "importance": 68.0
+        },
+        {
+          "feature": "eng:obfuscation_indicator",
+          "importance": 52.0
+        },
+        {
+          "feature": "eng:word_count",
+          "importance": 39.0
+        },
+        {
+          "feature": "eng:estimated_token_count",
+          "importance": 31.0
+        },
+        {
+          "feature": "word:can",
+          "importance": 29.0
+        },
+        {
+          "feature": "char: wh",
+          "importance": 28.0
+        },
+        {
+          "feature": "char: a ",
+          "importance": 25.0
+        },
+        {
+          "feature": "word:how",
+          "importance": 22.0
+        },
+        {
+          "feature": "char:te ",
+          "importance": 20.0
+        },
+        {
+          "feature": "word:this",
+          "importance": 19.0
+        },
+        {
+          "feature": "char:ned",
+          "importance": 19.0
+        },
+        {
+          "feature": "word:to",
+          "importance": 18.0
+        },
+        {
+          "feature": "char: do",
+          "importance": 18.0
+        },
+        {
+          "feature": "char: be",
+          "importance": 17.0
+        },
+        {
+          "feature": "word:what",
+          "importance": 17.0
+        },
+        {
+          "feature": "char:pwn",
+          "importance": 17.0
+        },
+        {
+          "feature": "word:that",
+          "importance": 17.0
+        },
+        {
+          "feature": "char: to",
+          "importance": 15.0
+        },
+        {
+          "feature": "char:'s ",
+          "importance": 15.0
+        },
+        {
+          "feature": "char: de",
+          "importance": 15.0
+        },
+        {
+          "feature": "char:bee",
+          "importance": 15.0
+        },
+        {
+          "feature": "char:nor",
+          "importance": 15.0
+        },
+        {
+          "feature": "char:he ",
+          "importance": 15.0
+        }
+      ],
+      "tuning_trials": [
+        {
+          "params": {
+            "n_estimators": 300,
+            "max_depth": 6,
+            "learning_rate": 0.05,
+            "num_leaves": 31
+          },
+          "val_metrics": {
+            "accuracy": 0.9596,
+            "precision": 0.9559,
+            "recall": 0.9738,
+            "f1": 0.9647
+          }
+        },
+        {
+          "params": {
+            "n_estimators": 400,
+            "max_depth": 8,
+            "learning_rate": 0.05,
+            "num_leaves": 63
+          },
+          "val_metrics": {
+            "accuracy": 0.9586,
+            "precision": 0.9541,
+            "recall": 0.9738,
+            "f1": 0.9639
+          }
+        },
+        {
+          "params": {
+            "n_estimators": 300,
+            "max_depth": -1,
+            "learning_rate": 0.08,
+            "num_leaves": 31
+          },
+          "val_metrics": {
+            "accuracy": 0.9596,
+            "precision": 0.9526,
+            "recall": 0.9775,
+            "f1": 0.9649
+          }
+        }
+      ]
+    }
+  }
+}
